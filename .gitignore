@@ -1,0 +1,14 @@
+build/
+prod/
+local.mk
+server/engine.log
+server/tmp/
+__pycache__/
+*.pyc
+*.nsys-rep
+bench_results.jsonl
+evals/.ochome/
+evals/*/runs/
+evals/*/results.jsonl
+evals/creative/.ffprof/
+evals/creative/shots/

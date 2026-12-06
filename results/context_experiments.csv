@@ -1,0 +1,25 @@
+id,step,config,prompt_tokens,prefill,decode,decode_from,needle,cache_miss_pct,note
+vram-30k,0,Context in VRAM,30803,3718.1,149.5,4 seeds x 400-token summary,correct,,Baseline. All context in VRAM; limit about 64k tokens
+vram-52k,0,Context in VRAM,52446,3187.7,138.5,4 seeds x 400-token summary,correct,,VRAM is nearly full at this size so prefill batches shrink
+ram-30k,0,Context in RAM,30803,3674.6,95.5,1 seed x 400-token summary,correct,,All K/V read from RAM over PCIe every step
+ram-52k,0,Context in RAM,52446,3635.8,89.2,1 seed x 400-token summary,correct,,
+ram-108k,0,Context in RAM,106468,2864.9,82.7,1 seed x 400-token summary,correct,,Beyond the VRAM limit
+ram-180k,0,Context in RAM,182725,2128.7,61.9,21-token needle answer,correct,,
+ram-387k,0,Context in RAM,386977,1247.9,52.7,21-token needle answer,correct,,Largest that fit with fp16 K/V and 2 GB RAM left free
+cache-30k,1,RAM + block cache,30803,3658.3,149.7,4 seeds x 400-token summary,correct,0.7,Same decode speed as VRAM
+cache-52k,1,RAM + block cache,52446,3632.1,131.8,4 seeds x 400-token summary,correct,2.5,
+cache-108k,1,RAM + block cache,106468,2860.2,118.9,4 seeds x 400-token summary,correct,7.0,
+cache-180k,1,RAM + block cache,182714,2126.9,103.3,4 seeds x 400-token summary,correct,9.8,
+vram8-30k,2,"Context in VRAM, 8-bit K/V",30803,3574.3,151.6,4 seeds x 400-token summary,,,
+vram8-52k,2,"Context in VRAM, 8-bit K/V",52446,3611.7,141.0,4 seeds x 400-token summary,,,Half the VRAM per token: prefill keeps full batches
+kv8-30k,2,RAM + cache + 8-bit K/V,30803,3561.5,149.1,4 seeds x 400-token summary,,0.7,
+kv8-52k,2,RAM + cache + 8-bit K/V,52446,3563.7,132.6,4 seeds x 400-token summary,,2.8,
+kv8-108k,2,RAM + cache + 8-bit K/V,106468,3063.3,121.7,4 seeds x 400-token summary,correct,7.1,
+kv8-180k,2,RAM + cache + 8-bit K/V,182714,2339.0,105.8,4 seeds x 400-token summary,correct,10.3,
+all-30k,3,"All three (final build)",30803,3557.9,151.0,4 seeds x 400-token summary,,0.7,Same speed as context in VRAM
+all-52k,3,"All three (final build)",52446,3569.3,142.1,4 seeds x 400-token summary,,2.8,
+all-108k,3,"All three (final build)",106468,3064.5,138.7,4 seeds x 400-token summary,,7.1,
+all-180k,3,"All three (final build)",182714,2339.8,129.5,4 seeds x 400-token summary,correct,10.3,Same text as the old indexer for the same seed
+all-225k,3,"All three (final build)",225165,2206.9,125.6,4 seeds x 400-token summary,correct,11.4,Goal met: 200k+ context at 120+ tok/s; also checked through the server
+all-387k,3,"All three (final build)",386966,1350.8,116.4,4 seeds x 400-token summary,correct,14.7,Was 52.7 tok/s decode with context in RAM alone
+all-612k,3,"All three (final build)",612100,1021.3,100.9,4 seeds x 400-token summary,correct,13.2,Two needle documents joined; prompt read takes 10 minutes; measured before the last small speedup (parallel slot allocation)

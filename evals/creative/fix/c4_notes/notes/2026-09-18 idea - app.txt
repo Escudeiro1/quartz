@@ -1,0 +1,3 @@
+App idea: a tiny tool that reminds me of TODOs I wrote in notes and never closed.
+Could also show which tags I use most.
+#ideas #work

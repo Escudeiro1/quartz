@@ -1,0 +1,7 @@
+This directory holds the source of an LLM inference engine (CUDA engine in engine/, HTTP server quartz_server.py). Answer these questions precisely, citing file:line for each claim. Write the answers to ANSWERS.md (one section per question). Do not modify any other file.
+1. List every HTTP endpoint the Python server answers (method and path), including aliases.
+2. How many prefix checkpoint slots does the engine use by default, how can it be changed, and where/in what kind of memory are they allocated?
+3. In sample_rows_kernel, in which order are top-k, top-p, min-p and temperature applied, and at which temperature is top-p computed?
+4. How is presence_penalty applied in speculative (MTP) verification: for verify row r, which tokens are penalized, and where is the "already seen" set updated?
+5. What exactly does the --kv-ram flag do? Trace it from the command line to the code paths it changes.
+6. What sampling defaults does the engine use in --serve mode for a request that sets no sampling fields (temperature, top_p, top_k, min_p, presence_penalty, seed), and how can each be changed from the command line?

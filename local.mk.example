@@ -1,0 +1,8 @@
+# Copy to local.mk and adapt. Everything here is optional.
+# CUDA toolkit (13.x was used; needs sm_120 support for RTX 50 cards)
+CUDA_HOME = /usr/local/cuda
+# Host compiler nvcc accepts (newer GCC may need -allow-unsupported-compiler)
+HOSTCXX = g++
+# EXTRA_FLAGS = -allow-unsupported-compiler
+# Model used when neither -m nor $QUARTZ_MODEL is given (shard 1 of the UD-IQ4_XS GGUF)
+# QUARTZ_DEFAULT_MODEL = /models/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf

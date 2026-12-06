@@ -1,0 +1,56 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "quartz/Qwen4-35B-A3B-UD-IQ4_XS",
+  "provider": {
+    "quartz": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Quartz (Qwen4, local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8090/v1",
+        "apiKey": "quartz",
+        "timeout": false
+      },
+      "models": {
+        "Qwen4-35B-A3B-UD-IQ4_XS": {
+          "name": "Qwen4-35B-A3B IQ4_XS (quartz engine, MTP, 512k ctx, image-capable)",
+          "limit": {
+            "context": 520000,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "options": {
+            "top_k": 20,
+            "min_p": 0,
+            "presence_penalty": 1.0,
+            "temperature": 1.0,
+            "top_p": 0.95
+          },
+          "variants": {
+            "off": {
+              "reasoningEffort": "off"
+            },
+            "low": {
+              "reasoningEffort": "low"
+            },
+            "high": {
+              "reasoningEffort": "high"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        }
+      }
+    }
+  }
+}

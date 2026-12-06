@@ -1,0 +1,5 @@
+Planning meeting
+Decisions: move to weekly releases; Bruno owns the CI.
+TODO ask Bruno about the flaky test in CI
+TODO write up the cache results for the team (still!)
+#work

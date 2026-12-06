@@ -1,0 +1,18 @@
+id,engine,config,mtp,code,prose,json,prefill_short,prefill_30k,decode_30k,method,note
+llama-mtp0,llama.cpp,"f16 KV, no MTP",0,90.5,90.5,90.6,434.6,3144.0,99.7,"API, bench_api.py, 2 runs",
+llama-mtp1,llama.cpp,"f16 KV, MTP 1",1,126.2,105.7,131.4,411.2,,,"API, bench_api.py, 2 runs",30k needle run returned no tokens
+llama-mtp2,llama.cpp,"f16 KV, MTP 2",2,126.8,97.3,139.7,401.6,,,"API, bench_api.py, 2 runs",30k needle run returned no tokens
+llama-mtp3,llama.cpp,"f16 KV, MTP 3",3,117.5,84.3,134.8,398.5,,,"API, bench_api.py, 2 runs",30k needle run returned no tokens
+llama-mtp0-q8kv,llama.cpp,"q8 KV, no MTP",0,89.5,89.4,89.6,440.0,3038.6,83.0,"API, bench_api.py, 2 runs",
+llama-mtp1-q8kv,llama.cpp,"q8 KV, MTP 1",1,123.8,103.4,127.3,401.7,2544.1,113.4,"API, bench_api.py, 2 runs",
+llama-mtp2-q8kv,llama.cpp,"q8 KV, MTP 2",2,132.8,94.2,137.5,401.0,2560.2,97.7,"API, bench_api.py, 2 runs",
+llama-mtp3-q8kv,llama.cpp,"q8 KV, MTP 3",3,117.9,82.8,128.7,387.9,2556.5,85.8,"API, bench_api.py, 2 runs",
+strata-1gpu-mtp0,Strata,"1 GPU, no MTP",0,115.9,106.6,142.2,254.3,3019.4,143.2,"API, bench_api.py, 2 runs",
+strata-2gpu-mtp0,Strata,"2 GPUs, no MTP",0,118.5,108.7,142.1,256.6,3831.7,151.2,"API, bench_api.py, 2 runs",
+strata-2gpu-mtp3,Strata,"2 GPUs, MTP 3",3,150.9,115.7,172.7,266.7,3560.5,158.3,"API, bench_api.py, 2 runs",
+quartz-mtp0,Quartz,no MTP,0,118.6,118.6,118.4,443.9,3995.6,111.7,"CLI, build/quartz, 4 seeds",30k needle answered correctly (13817); 30k decode measured on a 400-token summary of the same document
+quartz-k1,Quartz,"MTP, 1 draft",1,157.2,138.0,167.9,,,,"CLI, build/quartz, 4 seeds","Earlier build, before the prefill work (8-token prefill chunks, no QSA)"
+quartz-k2,Quartz,"MTP, 2 drafts",2,152.3,128.4,179.3,,,,"CLI, build/quartz, 4 seeds","Earlier build, before the prefill work (8-token prefill chunks, no QSA)"
+quartz-k3,Quartz,"MTP, 3 drafts",3,142.8,113.2,166.9,,,,"CLI, build/quartz, 1 seed","Earlier build, before the prefill work (8-token prefill chunks, no QSA)"
+quartz-adaptive,Quartz,"MTP, adaptive 1-3 drafts",3,166.9,145.8,187.3,404.5,3731.0,150.1,"CLI, build/quartz, 4 seeds",Current default. 30k needle answered correctly (13817); prefill includes the MTP block catch-up; 30k decode measured on a 400-token summary of the same document
+quartz-server,Quartz,"Server, MTP adaptive, vision loaded",3,172.6,140.9,186.7,463.7,3425.3,153.2,"API, bench_api.py, 2 runs",OpenAI-compatible server (quartz_server.py) with the vision encoder loaded. 30k needle answered correctly (13817). The vision weights shrink the main-card prefill batch from 3072 to 1280 rows: 30k prefill 3456 tok/s in the engine vs 3731 without vision. 30k decode = 400-token summary through the API.

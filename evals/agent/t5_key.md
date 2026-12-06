@@ -1,0 +1,6 @@
+1. GET / and /index.html (chat page), GET /health and /v1/health, GET /v1/models and /models, GET /status; POST /v1/chat/completions and /chat/completions (anything else 404; bad JSON 400).
+2. 8 (main.cu:24 ckpt_slots = 8), --ckpt-slots N (main.cu:39), Server ctor server.h:59 cudaHostAlloc pinned host RAM, slots*nstate*4 bytes (63.1 MB each).
+3. top-k (20) -> top-p computed at temperature 1 -> min-p -> temperature applied last (llama.cpp order). mtp.cuh sample_rows_kernel.
+4. Row r penalizes tokens in the seen bitmap (tokens generated so far in the reply) plus drafts vtok[1..r] (mode 0 only); seen updated in accept_kernel (seen[samp[i]]=1 / seen[nt]=1); reset by set_sampling cudaMemset.
+5. main.cu:36 setenv QKVRAM -> model.cuh:264 kv_ram -> K/V cache allocated in host RAM (pinned/mapped) instead of VRAM (model.cuh:319,329), attention streams context through VRAM in tiles (model.cuh:613), block cache in VRAM (kvc pools model.cuh:230/290); quartz_server adds --kv-ram by default unless --kv-vram.
+6. temperature 1.0 (main temp 0 -> srv.temp 1.0, main.cu:86), top_p 0.95, top_k 20, min_p 0, presence 0, seed 1234; flags --temp --top-p --top-k --presence-penalty --seed (no --min-p flag); server.h:64/189-191 request overrides.

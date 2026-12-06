@@ -1,0 +1,5 @@
+Standup 2 Sep
+- Ana: finishing the export bug, needs review from me
+- me: TODO profile the prefill path, it got slower after the merge
+- Bruno out Thursday
+#work #standup

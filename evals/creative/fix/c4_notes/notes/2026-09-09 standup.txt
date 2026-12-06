@@ -1,0 +1,5 @@
+Standup 9 Sep
+- export bug fixed (Ana)
+- me: prefill slower because of batch size, TODO try 2048
+- release planned for 20 Sep
+#work #standup

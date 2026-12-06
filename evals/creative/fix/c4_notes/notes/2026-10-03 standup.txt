@@ -1,0 +1,5 @@
+Standup 3 Oct
+- me: long-context decode, block cache experiment
+- Ana: on holiday until 10 Oct
+- TODO write up the cache results for the team
+#work #standup
